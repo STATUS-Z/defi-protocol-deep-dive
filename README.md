@@ -1,4 +1,4 @@
-# DeFi Protocol Deep Dive
+# DeFi Protocol Deep Dive 
 
 Mirror of [DeFi Protocol Radar](https://dune.com/za_chain/defi-protocol-radar-1).
 
