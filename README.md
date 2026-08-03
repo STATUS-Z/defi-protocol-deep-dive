@@ -37,11 +37,8 @@ Mirror of [DeFi Protocol Radar](https://dune.com/za_chain/defi-protocol-radar-1)
 
 ## Schedules
 
-Refresh queries at **08:00 UTC** and **13:00–13:30 UTC**.
+Queries refresh at **13:00 UTC**.
 
-## Palette
-
-No hex in SQL. Apply web3.career palette in Dune UI. See `docs/color-palette.md`.
 
 ## Link
 
