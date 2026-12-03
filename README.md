@@ -2,13 +2,13 @@
 
 **Live:** [dune.com/za_chain/defi-protocol-deep-dive](https://dune.com/za_chain/defi-protocol-deep-dive) · ID `217278`
 
-Same Radar scoring family, one protocol at a time.
+Same Radar family (8-axis z → shoelace → PERCENT_RANK), one protocol at a time.
 
 **Question:** How has this protocol’s health evolved, and what drove the moves?
 
 ## Scoring truth
 
-- **Crown** = 8-axis shoelace → `PERCENT_RANK` for the selected protocol (full geometry).
+- **Crown** = 8-axis z → shoelace polygon → `PERCENT_RANK` for the selected protocol (full geometry; close first vertex again, same as Radar Master).
 - **Scoreboard / Story / Vault** = cheaper 5-axis z composite where Dune stage limits force it.
 - Same **Weak / Soft / Strong / Hot** bands as Radar.
 
