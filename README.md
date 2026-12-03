@@ -1,34 +1,49 @@
 # DeFi Protocol Deep Dive
 
-**Live:** [dune.com/za_chain/defi-protocol-deep-dive](https://dune.com/za_chain/defi-protocol-deep-dive) · ID `217278`
+**Live:** [dune.com/za_chain/defi-protocol-deep-dive](https://dune.com/za_chain/defi-protocol-deep-dive) · Dashboard ID `217278`
 
-Same Radar family (8-axis z → shoelace → PERCENT_RANK), one protocol at a time.
+Pick one protocol and watch how its health moves over time. The page shows which axes shifted, how far they moved, and where today’s reading sits on a 0–100 Health Index.
 
 **Question:** How has this protocol’s health evolved, and what drove the moves?
 
-## Scoring truth
+## How to read
 
-- **Crown** = 8-axis z → shoelace polygon → `PERCENT_RANK` for the selected protocol (full geometry; close first vertex again, same as Radar Master).
-- **Scoreboard / Story / Vault** = cheaper 5-axis z composite where Dune stage limits force it.
-- Same **Weak / Soft / Strong / Hot** bands as Radar.
+| Zone | What you look at |
+|------|------------------|
+| **Crown** | Protocol health over time (full 8-axis geometry) |
+| **Scoreboard** | Now · 7d Δ · 30d Δ · band |
+| **Story** | Ghost trail axes vs the pack |
+| **Context** | Z-score matrix |
+| **Vault** | Daily raw + composite |
 
-## Data caveats
+**Bands:** Weak 0–24 · Soft 25–49 · Strong 50–74 · Hot 75–100
 
-- Maker = `lending.supply` via `spark`.
-- Lido = stETH submitted × **3500** ETH proxy (not live ETH/USD).
-- Scores are relative inside the five-pack.
+## Formula
 
-## Zones
+The Crown builds eight axis scores for the selected protocol, draws the shape, measures its area, and ranks that area over the window:
 
-| Zone | Role |
+```text
+8-axis scores (0–1) → polygon area → PERCENT_RANK → Health Index (0–100)
+```
+
+Some Scoreboard, Story, and Vault widgets use a lighter 5-axis composite when Dune stage limits force a cheaper path. The Crown keeps the full eight-axis geometry.
+
+## Caveats
+
+- Maker uses `lending.supply` via `project = 'spark'` (documented proxy).
+- Lido stake is priced as ETH amount × **3500** (fixed proxy, not a live ETH/USD feed).
+- Scores are relative inside the Uniswap / Aave / Lido / Maker / Curve set.
+
+Queries refresh on a **13:00 UTC** schedule.
+
+## Repo map
+
+| Path | Role |
 |------|------|
-| Crown | Protocol health over time |
-| Scoreboard | Now · 7d Δ · 30d Δ · band |
-| Story | Ghost trail axes vs pack |
-| Context | 5×8 z-score matrix |
-| Vault | Daily raw + composite |
+| [`sql/`](sql/) | Live-synced DuneSQL |
+| [`docs/`](docs/) | Architecture and widget notes |
 
-## Query map
+## Queries
 
 | Query | ID |
 |-------|-----|
@@ -38,6 +53,6 @@ Same Radar family (8-axis z → shoelace → PERCENT_RANK), one protocol at a ti
 | Z-Score Matrix | [8168924](https://dune.com/queries/8168924) |
 | Vault Audit | [8168932](https://dune.com/queries/8168932) |
 
-Schedules: **13:00 UTC**.
+## Related
 
-↔ Radar: https://dune.com/za_chain/defi-protocol-radar-1
+Cross-protocol view: [DeFi Protocol Radar](https://dune.com/za_chain/defi-protocol-radar-1)
