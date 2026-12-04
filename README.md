@@ -56,3 +56,7 @@ Queries refresh on a **13:00 UTC** schedule.
 ## Related
 
 Cross-protocol view: [DeFi Protocol Radar](https://dune.com/za_chain/defi-protocol-radar-1)
+
+## Live platform status
+
+The live Deep Dive dashboard still runs. After shipping, this account lost Dune write access (plan / terms change), so later scoring and caveat cleanups in this repo could not be written back to the live queries or text widgets. For polygon-area geometry, see the Radar repo’s closed Timeline SQL (`7997419`) — that fix is in GitHub and not yet pasted into the live Dune editor.
